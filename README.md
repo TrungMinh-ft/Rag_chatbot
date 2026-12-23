@@ -1,10 +1,35 @@
 # RAG Chatbot (Gemini free tier) · English / Tiếng Việt
 
-A local RAG chatbot built with the Gemini API. It can read English and Vietnamese documents, build a local vector index, and answer questions in a terminal or Streamlit UI.
+A local RAG chatbot built with the Gemini API. It reads English and Vietnamese documents, builds a local vector index, and answers questions in a terminal or Streamlit UI.
 
 Chatbot RAG chạy trên máy của bạn và dùng Gemini API. Ứng dụng đọc tài liệu tiếng Anh, tiếng Việt, tạo chỉ mục vector local và trả lời trong terminal hoặc giao diện Streamlit.
 
 **Full guides / Hướng dẫn đầy đủ:** [English](docs/GUIDE.en.md) · [Tiếng Việt](docs/HUONG_DAN.vi.md)
+
+## Project structure / Cấu trúc dự án
+
+```text
+Rag_chatbot/
+├── app.py              # Streamlit web interface / giao diện web
+├── chat_cli.py         # Terminal chat / chat trong terminal
+├── ingest.py           # Read documents and build the local index / nạp tài liệu và tạo chỉ mục
+├── rag.py              # Retrieve relevant chunks and generate answers / tìm đoạn liên quan và tạo câu trả lời
+├── loader.py           # Read PDF, TXT, and Markdown files / đọc file PDF, TXT và Markdown
+├── chunker.py          # Split documents into searchable chunks / chia tài liệu thành các đoạn
+├── embedder.py         # Create Gemini embeddings / tạo vector embedding bằng Gemini
+├── store.py            # Save and search vectors / lưu và tìm vector
+├── config.py           # Read API key and app settings / đọc API key và cấu hình
+├── list_models.py      # List available Gemini models / liệt kê model Gemini khả dụng
+├── requirements.txt    # Python dependencies / thư viện Python cần cài
+├── docs/               # Detailed English and Vietnamese guides / hướng dẫn chi tiết EN và VI
+├── tests/              # Offline tests / test chạy offline
+├── data/raw/            # Your input documents; local only, ignored by Git / tài liệu đầu vào, chỉ lưu local
+└── index/               # Generated vector index; local only, ignored by Git / chỉ mục tự tạo, chỉ lưu local
+```
+
+The flow is: documents in `data/raw/` → `ingest.py` loads, splits, and embeds them → `index/` stores the local index. When you ask a question, `rag.py` retrieves relevant chunks and uses Gemini to answer; `chat_cli.py` and `app.py` provide the chat interfaces.
+
+Luồng xử lý: tài liệu trong `data/raw/` → `ingest.py` đọc, chia đoạn và tạo embedding → chỉ mục local được lưu trong `index/`. Khi bạn đặt câu hỏi, `rag.py` tìm các đoạn liên quan rồi dùng Gemini tạo câu trả lời; `chat_cli.py` và `app.py` cung cấp giao diện chat.
 
 ## Quick start for Windows / Bắt đầu nhanh trên Windows
 
@@ -72,14 +97,6 @@ python chat_cli.py
 For the Streamlit interface, run `streamlit run app.py`. Re-run `python ingest.py` after adding, removing, or changing documents.
 
 Để dùng giao diện Streamlit, chạy `streamlit run app.py`. Chạy lại `python ingest.py` sau khi thêm, xóa hoặc sửa tài liệu.
-
-## Project layout / Cấu trúc dự án
-
-- `docs/`: detailed English and Vietnamese guides / hướng dẫn chi tiết tiếng Anh và tiếng Việt
-- `data/raw/`: your local input documents; ignored by Git / tài liệu đầu vào local; Git bỏ qua
-- `index/`: generated local vector index; ignored by Git / chỉ mục vector local được tạo tự động; Git bỏ qua
-- `tests/`: offline tests / test chạy offline
-- `app.py`, `chat_cli.py`: Streamlit and terminal interfaces / giao diện Streamlit và terminal
 
 ## Run tests / Chạy test
 
