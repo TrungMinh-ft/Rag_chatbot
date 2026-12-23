@@ -3,6 +3,6 @@ __pycache__/
 .env
 index/
 .pytest_cache/
-# Your own documents stay private; the bundled samples are kept.
-# Tài liệu riêng của bạn không bị commit; các file mẫu đi kèm vẫn được giữ.
+# Keep all raw documents and samples local; do not track them in Git.
+# Giữ tài liệu và file mẫu trong data/raw/ ở local, không đưa vào Git.
 data/raw/
